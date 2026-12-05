@@ -4,7 +4,7 @@ const withNextIntl = require('next-intl/plugin')('./i18n.ts');
 const nextConfig = {
     // Performance optimizations
     experimental: {
-        optimizePackageImports: ['lucide-react'],
+        optimizePackageImports: ['lucide-react', '@vercel/analytics', '@vercel/speed-insights'],
     },
 
     // Image optimization
@@ -97,10 +97,11 @@ const nextConfig = {
             {
                 source: '/',
                 destination: '/en',
-                permanent: false,
+                permanent: true, // Changed from false to true (308 permanent redirect)
             },
         ]
     },
+
 }
 
 module.exports = withNextIntl(nextConfig)
