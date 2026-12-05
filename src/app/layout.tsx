@@ -164,8 +164,6 @@ export default async function LocaleLayout({
             <body>
                 <NextIntlClientProvider messages={messages}>
                     {children}
-                    <Analytics />
-                    <SpeedInsights />
                 </NextIntlClientProvider>
             </body>
         </html>
