@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
 import { Inter, Noto_Sans_Bengali } from 'next/font/google'
-import './globals.css'
+import '../globals.css'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import dynamic from 'next/dynamic'
-
 
 const inter = Inter({
     subsets: ['latin'],
@@ -32,7 +30,7 @@ export async function generateMetadata({
 }: {
     params: { locale: string }
 }): Promise<Metadata> {
-    const { locale } = await params; // Works in both Next.js 14 and 15
+    const { locale } = params;
     const isBn = locale === 'bn';
 
     const title = isBn
@@ -49,41 +47,9 @@ export async function generateMetadata({
             template: '%s | Age Calculator'
         },
         description,
-        keywords: [
-            'age calculator',
-            'date of birth calculator',
-            'how old am I',
-            'DOB to age calculator',
-            'calculate my age',
-            'age checker',
-            'birthday countdown',
-            'date difference calculator',
-            'age in years',
-            'age in days',
-            'age in months',
-            'age in hours',
-            'age in minutes',
-            'age in seconds',
-            'zodiac sign',
-            'calendar converter',
-            'free calculator',
-            'online calculator',
-            'age calculation',
-            'birth date calculator',
-            'age finder',
-            'birthday finder'
-        ],
-        authors: [{ name: 'Youth Empowerment Center (YEC)' }],
-        creator: 'Youth Empowerment Center (YEC)',
-        publisher: 'Youth Empowerment Center (YEC)',
-        formatDetection: {
-            email: false,
-            address: false,
-            telephone: false,
-        },
-        metadataBase: new URL('https://agecalculator.yec.org.bd'),
+        metadataBase: new URL('https://yec.org.bd'),
         alternates: {
-            canonical: `/${locale}`, // Self-referencing canonical: /en or /bn
+            canonical: `/${locale}`,
             languages: {
                 'en': '/en',
                 'bn': '/bn',
@@ -116,16 +82,6 @@ export async function generateMetadata({
         robots: {
             index: true,
             follow: true,
-            googleBot: {
-                index: true,
-                follow: true,
-                'max-video-preview': -1,
-                'max-image-preview': 'large',
-                'max-snippet': -1,
-            },
-        },
-        verification: {
-            google: 'your-google-verification-code', // Replace with your actual verification token if needed
         },
     }
 }
@@ -137,7 +93,7 @@ export default async function LocaleLayout({
     children: React.ReactNode
     params: { locale: string }
 }) {
-    const { locale } = await params;
+    const { locale } = params;
 
     if (!locales.includes(locale)) {
         notFound();
@@ -155,10 +111,8 @@ export default async function LocaleLayout({
                 <link rel="manifest" href="/site.webmanifest" />
                 <meta name="theme-color" content="#0F4C75" />
                 <meta name="msapplication-TileColor" content="#0F4C75" />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-                <link rel="dns-prefetch" href="https://vitals.vercel-insights.com" />
-                <link rel="dns-prefetch" href="https://v.vercel-insights.com" />
+                <link rel="preconnect" href="https://googleapis.com" />
+                <link rel="preconnect" href="https://gstatic.com" crossOrigin="anonymous" />
                 <link rel="preload" href="/favicon.webp" as="image" type="image/webp" />
             </head>
             <body>
