@@ -6,13 +6,6 @@ import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import dynamic from 'next/dynamic'
 
-const Analytics = dynamic(() => import('@vercel/analytics/react').then(mod => ({ default: mod.Analytics })), {
-    ssr: false
-})
-
-const SpeedInsights = dynamic(() => import('@vercel/speed-insights/next').then(mod => ({ default: mod.SpeedInsights })), {
-    ssr: false
-})
 
 const inter = Inter({
     subsets: ['latin'],
