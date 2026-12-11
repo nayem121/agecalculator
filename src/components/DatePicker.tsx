@@ -10,7 +10,7 @@ interface DatePickerProps {
     label: string
     placeholder?: string
     required?: boolean
-    maxDate?: string
+    maxDate?: string // optional upper limit; omit to allow future dates (age-at-date)
     showClearButton?: boolean
 }
 
@@ -94,7 +94,7 @@ export default function DatePicker({
                             type="date"
                             value={value ? value.toISOString().split('T')[0] : ''}
                             onChange={handleDateChange}
-                            max={maxDate || new Date().toISOString().split('T')[0]}
+                            max={maxDate}
                             className="w-full px-4 py-3 pr-10 sm:pr-12 border border-gray-300 rounded-lg sm:rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-gray-900 bg-white text-sm sm:text-base transition-all duration-200 hover:border-gray-400 focus:outline-none"
                             placeholder={placeholder || (locale === 'bn' ? 'তারিখ নির্বাচন করুন' : 'Select date')}
                             aria-label={label}

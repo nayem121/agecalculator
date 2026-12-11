@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Calculator } from 'lucide-react'
+import { Calculator, Check, Copy } from 'lucide-react'
 import { calculateAge, formatNumber } from '@/lib/utils'
 import DatePicker from './DatePicker'
 
@@ -43,6 +43,24 @@ export default function ClusterCalculator({ mode, locale, labels }: ClusterCalcu
     const [secondDate, setSecondDate] = useState<Date | null>(null)
     const [result, setResult] = useState<CalcResult | null>(null)
     const [error, setError] = useState<string | null>(null)
+    const [copied, setCopied] = useState(false)
+
+    const copyText = result
+        ? locale === 'bn'
+            ? `আমার বয়স: ${formatNumber(result.years, locale)} বছর, ${formatNumber(result.months, locale)} মাস, ${formatNumber(result.days, locale)} দিন (${formatNumber(result.totalDays, locale)} দিন মোট)`
+            : `My age: ${formatNumber(result.years, locale)} years, ${formatNumber(result.months, locale)} months, ${formatNumber(result.days, locale)} days (${formatNumber(result.totalDays, locale)} days total)`
+        : ''
+
+    const copyResult = async () => {
+        if (!copyText) return
+        try {
+            await navigator.clipboard.writeText(copyText)
+            setCopied(true)
+            window.setTimeout(() => setCopied(false), 2000)
+        } catch {
+            // Clipboard unavailable — the button simply does nothing.
+        }
+    }
 
     const isDateDiff = mode === 'date-difference'
 
@@ -146,6 +164,14 @@ export default function ClusterCalculator({ mode, locale, labels }: ClusterCalcu
                             {t('months')}, {formatNumber(result.days, locale)} {t('days')}
                         </p>
                     )}
+                    <button
+                        type="button"
+                        onClick={copyResult}
+                        className="mt-6 inline-flex items-center space-x-2 px-4 py-2 text-sm font-medium text-primary-700 bg-white border border-primary-200 hover:bg-primary-50 rounded-full transition-colors"
+                    >
+                        {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                        <span>{copied ? (locale === 'bn' ? 'কপি হয়েছে!' : 'Copied!') : (locale === 'bn' ? 'ফলাফল কপি করুন' : 'Copy result')}</span>
+                    </button>
                 </div>
             )}
         </div>

@@ -1,12 +1,35 @@
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { Metadata } from 'next'
+import { Metadata, Viewport } from 'next'
+import { Inter, Noto_Sans_Bengali } from 'next/font/google'
 
 const locales = ['en', 'bn']
 
 export function generateStaticParams() {
     return locales.map((locale) => ({ locale }))
+}
+
+const inter = Inter({
+    subsets: ['latin'],
+    variable: '--font-inter',
+    display: 'swap',
+    preload: true,
+    fallback: ['system-ui', 'arial'],
+    adjustFontFallback: false
+})
+
+const notoSansBengali = Noto_Sans_Bengali({
+    subsets: ['bengali'],
+    variable: '--font-bengali',
+    display: 'swap',
+    preload: false, // Only preload when needed
+    fallback: ['system-ui', 'arial'],
+    adjustFontFallback: false
+})
+
+export const viewport: Viewport = {
+    themeColor: '#0F4C75',
 }
 
 export async function generateMetadata({
@@ -84,7 +107,10 @@ export default async function LocaleLayout({
     const messages = await getMessages()
 
     return (
-        <>
+        <html lang={locale} className={`${inter.variable} ${notoSansBengali.variable}`}>
+            <link rel="manifest" href="/site.webmanifest" />
+            <meta name="msapplication-TileColor" content="#0F4C75" />
+            <body className={`${inter.className} antialiased`}>
             {/* Locale-specific JSON-LD Schema */}
             <script
                 type="application/ld+json"
@@ -117,11 +143,6 @@ export default async function LocaleLayout({
                             "বছর, মাস, দিনে বয়স",
                             "বাংলাদেশ-নির্দিষ্ট বৈশিষ্ট্য"
                         ],
-                        "aggregateRating": {
-                            "@type": "AggregateRating",
-                            "ratingValue": "4.7",
-                            "ratingCount": "800"
-                        },
                         "author": {
                             "@type": "Organization",
                             "name": "Youth Empowerment Center (YEC)",
@@ -158,11 +179,6 @@ export default async function LocaleLayout({
                             "Chinese Calendar",
                             "Hindu Calendar"
                         ],
-                        "aggregateRating": {
-                            "@type": "AggregateRating",
-                            "ratingValue": "4.8",
-                            "ratingCount": "1000"
-                        },
                         "author": {
                             "@type": "Organization",
                             "name": "Youth Empowerment Center (YEC)",
@@ -179,6 +195,7 @@ export default async function LocaleLayout({
             <NextIntlClientProvider messages={messages}>
                 {children}
             </NextIntlClientProvider>
-        </>
+            </body>
+        </html>
     )
 }

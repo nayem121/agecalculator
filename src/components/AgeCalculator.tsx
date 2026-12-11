@@ -6,15 +6,13 @@ import { useTranslations } from 'next-intl'
 import { Calendar, Calculator, Heart, Leaf, Star, Clock, Calendar as CalendarIcon } from 'lucide-react'
 import { calculateAge, formatNumber, formatDate, convertToHijri, convertToBengali, getZodiacSign } from '@/lib/utils'
 // AgeResult is only rendered after the user calculates, so load it on
-// demand instead of shipping its ~21 KB in the initial bundle.
+// demand instead of shipping its ~21 KB in the initial bundle. While it
+// loads, show a skeleton shaped like the result card instead of a spinner.
 const AgeResult = dynamic(() => import('./AgeResult'), {
     ssr: true,
-    loading: () => (
-        <div className="flex justify-center items-center py-8">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
-        </div>
-    ),
+    loading: () => <AgeResultSkeleton />,
 })
+import AgeResultSkeleton from './AgeResultSkeleton'
 import DatePicker from './DatePicker'
 
 interface AgeCalculatorProps {
@@ -27,6 +25,7 @@ export default function AgeCalculator({ locale }: AgeCalculatorProps) {
     const [targetDate, setTargetDate] = useState<Date | null>(new Date())
     const [ageResult, setAgeResult] = useState<any>(null)
     const [isCalculating, setIsCalculating] = useState(false)
+    const nextYear = new Date().getFullYear() + 1
 
     const handleCalculate = async () => {
         if (!birthDate) {
@@ -173,10 +172,29 @@ export default function AgeCalculator({ locale }: AgeCalculatorProps) {
                                 label={locale === 'bn' ? 'বয়স গণনার তারিখ' : 'Age at the Date of'}
                                 placeholder={locale === 'bn' ? 'ঐচ্ছিক - বর্তমান তারিখ ব্যবহার করুন' : 'Optional - Use current date'}
                                 required={false}
-                                maxDate={new Date().toISOString().split('T')[0]}
                                 showClearButton={true}
                             />
                         </div>
+                    </div>
+
+                    {/* Quick target-date shortcuts */}
+                    <div className="flex flex-wrap gap-2" aria-label={locale === 'bn' ? 'দ্রুত তারিখ' : 'Quick dates'}>
+                        <button
+                            type="button"
+                            onClick={() => setTargetDate(new Date())}
+                            className="px-3 py-1.5 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-full transition-colors"
+                        >
+                            {locale === 'bn' ? 'আজ' : 'Today'}
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setTargetDate(new Date(nextYear, 0, 1))}
+                            className="px-3 py-1.5 text-sm font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-full transition-colors"
+                        >
+                            {locale === 'bn'
+                                ? `১ জানুয়ারি ${formatNumber(nextYear, locale)}`
+                                : `1 Jan ${nextYear}`}
+                        </button>
                     </div>
 
                     {/* Calculate Button */}
