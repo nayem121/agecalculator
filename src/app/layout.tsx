@@ -61,6 +61,14 @@ export const metadata: Metadata = {
         telephone: false,
     },
     metadataBase: new URL('https://agecalculator.yec.org.bd'),
+    icons: {
+        icon: [
+            { url: '/favicon.svg', type: 'image/svg+xml' },
+            { url: '/favicon.webp', type: 'image/webp', sizes: '64x64' },
+        ],
+        shortcut: '/favicon.svg',
+        apple: '/icon-192x192.webp',
+    },
     alternates: {
         canonical: '/',
         languages: {
@@ -117,10 +125,6 @@ export default async function RootLayout({
     return (
         <html lang="en" className={`${inter.variable} ${notoSansBengali.variable}`}>
             <head>
-                <link rel="icon" href="/favicon.webp" type="image/webp" />
-                <link rel="apple-touch-icon" sizes="180x180" href="/adaptive-icon.webp" />
-                <link rel="icon" type="image/webp" sizes="192x192" href="/icon.webp" />
-                <link rel="icon" type="image/webp" sizes="512x512" href="/adaptive-icon.webp" />
                 <link rel="manifest" href="/site.webmanifest" />
                 <meta name="theme-color" content="#0F4C75" />
                 <meta name="msapplication-TileColor" content="#0F4C75" />

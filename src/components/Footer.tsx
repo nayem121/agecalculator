@@ -24,10 +24,8 @@ export default function Footer({ locale }: FooterProps) {
                                 <div className="w-4 h-4 bg-red-500 rounded-full"></div>
                             </div>
 
-                            {/* YEC Logo Placeholder */}
-                            <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-sm">YEC</span>
-                            </div>
+                            {/* YEC Logo */}
+                            <img src="/yec-logo.svg" alt="YEC logo" width={48} height={48} className="h-12 w-12" />
                         </div>
 
                         <div className="text-white">

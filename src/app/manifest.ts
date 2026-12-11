@@ -16,9 +16,9 @@ export default function manifest(): MetadataRoute.Manifest {
                 type: 'image/webp',
             },
             {
-                src: '/adaptive-icon.webp',
-                sizes: '512x512',
-                type: 'image/webp',
+                src: '/favicon.svg',
+                sizes: 'any',
+                type: 'image/svg+xml',
             },
         ],
         categories: ['utilities', 'lifestyle', 'education'],
