@@ -6,12 +6,14 @@ import Link from 'next/link'
 export default function Error({
     error,
     reset,
-    params: { locale }
+    params
 }: {
     error: Error & { digest?: string }
     reset: () => void
-    params: { locale: string }
+    params?: { locale: string }
 }) {
+    // `params` can be absent when the error boundary renders without route params.
+    const locale = params?.locale ?? 'en'
     useEffect(() => {
         // Log the error to an error reporting service
         console.error(error)

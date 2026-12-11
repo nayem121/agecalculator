@@ -55,7 +55,7 @@ export default async function SeoContent({ locale }: { locale: string }) {
                     {t('limitsTitle')}
                 </h2>
                 <p className="text-white/90 leading-relaxed mb-4">{t('limitsIntro')}</p>
-                <div className="overflow-x-auto">
+                <div className="hidden md:block overflow-x-auto">
                     <table className="w-full border-collapse text-left text-white/90">
                         <thead>
                             <tr className="border-b border-white/20">
@@ -74,6 +74,19 @@ export default async function SeoContent({ locale }: { locale: string }) {
                             ))}
                         </tbody>
                     </table>
+                </div>
+                {/* Stacked cards on mobile — same rows, no horizontal clipping */}
+                <div className="md:hidden space-y-3">
+                    {limitRows.map((row) => (
+                        <div key={row.milestone} className="rounded-xl bg-white/10 px-4 py-3">
+                            <p className="font-medium text-white">{row.milestone}</p>
+                            <p className="text-white/90 mt-1">
+                                <span className="font-bold text-white">{t('limitsColAge')}: </span>
+                                {row.age}
+                            </p>
+                            <p className="text-white/90 mt-1">{row.note}</p>
+                        </div>
+                    ))}
                 </div>
                 <p className="text-white/80 text-sm leading-relaxed mt-4">{t('limitsNote')}</p>
                 <p className="mt-4 text-sm">

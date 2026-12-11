@@ -151,7 +151,7 @@ export default function AgeCalculator({ locale }: AgeCalculatorProps) {
                     </div>
 
                     {/* Date Inputs */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="flex flex-col">
                             <DatePicker
                                 value={birthDate}

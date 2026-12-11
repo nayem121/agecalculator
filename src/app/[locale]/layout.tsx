@@ -5,6 +5,10 @@ import { Metadata } from 'next'
 
 const locales = ['en', 'bn']
 
+export function generateStaticParams() {
+    return locales.map((locale) => ({ locale }))
+}
+
 export async function generateMetadata({
     params: { locale }
 }: {
