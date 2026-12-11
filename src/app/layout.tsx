@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, Noto_Sans_Bengali } from 'next/font/google'
 import './globals.css'
-import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 
@@ -116,10 +114,6 @@ export default async function RootLayout({
 }: {
     children: React.ReactNode
 }) {
-    // Providing all messages to the client
-    // side is the easiest way to get started
-    const messages = await getMessages()
-
     return (
         <html lang="en" className={`${inter.variable} ${notoSansBengali.variable}`}>
             <head>
@@ -130,11 +124,6 @@ export default async function RootLayout({
                 <link rel="manifest" href="/site.webmanifest" />
                 <meta name="theme-color" content="#0F4C75" />
                 <meta name="msapplication-TileColor" content="#0F4C75" />
-                <link rel="preconnect" href="https://fonts.googleapis.com" />
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-                <link rel="preload" href="/favicon.webp" as="image" type="image/webp" />
-                <link rel="modulepreload" href="/_next/static/chunks/webpack.js" />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
@@ -184,9 +173,7 @@ export default async function RootLayout({
                 />
             </head>
             <body className={`${inter.className} antialiased`}>
-                <NextIntlClientProvider messages={messages}>
-                    {children}
-                </NextIntlClientProvider>
+                {children}
             </body>
         </html>
     )

@@ -1,11 +1,20 @@
 'use client'
 
 import { useState } from 'react'
+import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
 import { Calendar, Calculator, Heart, Leaf, Star, Clock, Calendar as CalendarIcon } from 'lucide-react'
 import { calculateAge, formatNumber, formatDate, convertToHijri, convertToBengali, getZodiacSign } from '@/lib/utils'
-import { bangladeshData } from '@/data/country-data'
-import AgeResult from './AgeResult'
+// AgeResult is only rendered after the user calculates, so load it on
+// demand instead of shipping its ~21 KB in the initial bundle.
+const AgeResult = dynamic(() => import('./AgeResult'), {
+    ssr: true,
+    loading: () => (
+        <div className="flex justify-center items-center py-8">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+        </div>
+    ),
+})
 import DatePicker from './DatePicker'
 
 interface AgeCalculatorProps {
@@ -30,21 +39,30 @@ export default function AgeCalculator({ locale }: AgeCalculatorProps) {
 
         setIsCalculating(true)
 
-        // Reduced delay for better performance while maintaining UX
-        await new Promise(resolve => setTimeout(resolve, 200))
-
         try {
             const ageData = calculateAge(birthDate, targetDate || undefined)
 
             // Get zodiac information
             const zodiacData = getZodiacSign(birthDate, locale)
 
-            // Get legal info and vaccination schedule
-            const legalInfo = bangladeshData.legalInfo(ageData.years)
-            const vaccinationSchedule = bangladeshData.vaccinationSchedule(ageData.totalWeeks, ageData.years)
+            // Load the ~55 KB Bangladesh legal/vaccination dataset only
+            // when the user actually calculates, not on first paint.
+            // If it fails to load, the core age calculation still works
+            // — the legal and vaccination extras are simply omitted.
+            let bangladeshData: typeof import('@/data/country-data').bangladeshData | null = null
+            try {
+                bangladeshData = (await import('@/data/country-data')).bangladeshData
+            } catch (loadError) {
+                console.error('Failed to load Bangladesh data:', loadError)
+            }
 
-            // Life expectancy and milestones
-            const lifeExpectancy = bangladeshData.lifeExpectancy
+            // Get legal info and vaccination schedule
+            const legalInfo = bangladeshData ? bangladeshData.legalInfo(ageData.years) : {}
+            const vaccinationSchedule = bangladeshData ? bangladeshData.vaccinationSchedule(ageData.totalWeeks, ageData.years) : []
+
+            // Life expectancy and milestones (74 mirrors the fallback
+            // value in src/data/country-data.ts)
+            const lifeExpectancy = bangladeshData ? bangladeshData.lifeExpectancy : 74
             const yearsLeft = Math.max(0, lifeExpectancy - ageData.years)
             const lifeProgress = (ageData.years / lifeExpectancy) * 100
 
