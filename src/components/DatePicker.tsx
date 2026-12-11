@@ -87,15 +87,15 @@ export default function DatePicker({
             </label>
 
             <div className="relative">
-                <div className="flex items-center gap-2">
-                    <div className="relative flex-1 min-w-[200px] max-w-[280px]">
+                <div className="flex items-center gap-3">
+                    <div className="relative flex-1 min-w-0 max-w-none sm:max-w-[280px]">
                         <input
                             id="date-input"
                             type="date"
                             value={value ? value.toISOString().split('T')[0] : ''}
                             onChange={handleDateChange}
                             max={maxDate || new Date().toISOString().split('T')[0]}
-                            className="w-full px-3 py-2.5 sm:px-4 sm:py-3 pr-10 sm:pr-12 border border-gray-300 rounded-lg sm:rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-gray-900 bg-white text-sm sm:text-base transition-all duration-200 hover:border-gray-400 focus:outline-none"
+                            className="w-full px-4 py-3 pr-10 sm:pr-12 border border-gray-300 rounded-lg sm:rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 text-gray-900 bg-white text-sm sm:text-base transition-all duration-200 hover:border-gray-400 focus:outline-none"
                             placeholder={placeholder || (locale === 'bn' ? 'তারিখ নির্বাচন করুন' : 'Select date')}
                             aria-label={label}
                             aria-describedby={value ? 'selected-date-info' : undefined}

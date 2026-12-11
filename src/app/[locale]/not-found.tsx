@@ -1,6 +1,9 @@
 import Link from 'next/link'
 
-export default function NotFound({ params: { locale } }: { params: { locale: string } }) {
+export default function NotFound({ params }: { params?: { locale: string } }) {
+    // `params` is not provided when Next.js prerenders the not-found page
+    // for a dynamic segment, so fall back to English instead of crashing.
+    const locale = params?.locale ?? 'en'
     return (
         <div className="min-h-screen gradient-bg flex items-center justify-center">
             <div className="text-center">

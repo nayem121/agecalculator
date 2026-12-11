@@ -21,7 +21,7 @@ export default function Header({ locale }: HeaderProps) {
     }, [locale, router])
 
     return (
-        <header className="bg-white/10 backdrop-blur-md border-b border-white/20 sticky top-0 z-50" role="banner">
+        <header className="bg-[#0F4C75] border-b border-white/20 shadow-lg sticky top-0 z-50" role="banner">
             <div className="container mx-auto px-4 py-4">
                 <div className="flex items-center justify-between">
                     {/* Logo and Title */}
