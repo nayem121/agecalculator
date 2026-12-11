@@ -3,7 +3,9 @@
 import { useState } from 'react'
 import {
     Calendar,
+    Check,
     Clock,
+    Copy,
     Heart,
     Leaf,
     Star,
@@ -24,6 +26,23 @@ interface AgeResultProps {
 
 export default function AgeResult({ ageResult, locale, t }: AgeResultProps) {
     const [activeTab, setActiveTab] = useState('age')
+    const [copied, setCopied] = useState(false)
+    const [notice, setNotice] = useState<string | null>(null)
+
+    const copyText = locale === 'bn'
+        ? `আমার সঠিক বয়স: ${formatNumber(ageResult.years, locale)} বছর, ${formatNumber(ageResult.months, locale)} মাস, ${formatNumber(ageResult.days, locale)} দিন (${formatNumber(ageResult.totalDays, locale)} দিন মোট)`
+        : `My exact age: ${formatNumber(ageResult.years, locale)} years, ${formatNumber(ageResult.months, locale)} months, ${formatNumber(ageResult.days, locale)} days (${formatNumber(ageResult.totalDays, locale)} days total)`
+
+    const copyResult = async () => {
+        try {
+            await navigator.clipboard.writeText(copyText)
+            setCopied(true)
+            window.setTimeout(() => setCopied(false), 2000)
+        } catch {
+            setNotice(locale === 'bn' ? 'কপি করা যায়নি — আবার চেষ্টা করুন' : 'Could not copy — please try again')
+            window.setTimeout(() => setNotice(null), 2500)
+        }
+    }
 
     const shareResult = async () => {
         const message = locale === 'bn'
@@ -42,8 +61,14 @@ export default function AgeResult({ ageResult, locale, t }: AgeResultProps) {
             }
         } else {
             // Fallback for browsers that don't support Web Share API
-            navigator.clipboard.writeText(message)
-            alert(locale === 'bn' ? 'লিংক কপি করা হয়েছে!' : 'Link copied to clipboard!')
+            try {
+                await navigator.clipboard.writeText(message)
+                setNotice(locale === 'bn' ? 'লিংক কপি করা হয়েছে!' : 'Link copied to clipboard!')
+                window.setTimeout(() => setNotice(null), 2500)
+            } catch {
+                setNotice(locale === 'bn' ? 'কপি করা যায়নি — আবার চেষ্টা করুন' : 'Could not copy — please try again')
+                window.setTimeout(() => setNotice(null), 2500)
+            }
         }
     }
 
@@ -369,6 +394,14 @@ export default function AgeResult({ ageResult, locale, t }: AgeResultProps) {
                 </button>
 
                 <button
+                    onClick={copyResult}
+                    className="flex-1 btn-secondary flex items-center justify-center space-x-3"
+                >
+                    {copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}
+                    <span>{copied ? (locale === 'bn' ? 'কপি হয়েছে!' : 'Copied!') : (locale === 'bn' ? 'ফলাফল কপি করুন' : 'Copy result')}</span>
+                </button>
+
+                <button
                     onClick={() => window.location.reload()}
                     className="flex-1 btn-secondary flex items-center justify-center space-x-3"
                 >
@@ -376,6 +409,12 @@ export default function AgeResult({ ageResult, locale, t }: AgeResultProps) {
                     <span>{locale === 'bn' ? 'নতুন গণনা' : 'New Calculation'}</span>
                 </button>
             </div>
+
+            {notice && (
+                <p className="text-sm text-gray-600 text-center" role="status" aria-live="polite">
+                    {notice}
+                </p>
+            )}
         </div>
     )
 }

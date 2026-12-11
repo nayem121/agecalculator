@@ -1,26 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter, Noto_Sans_Bengali } from 'next/font/google'
 import './globals.css'
-import { notFound } from 'next/navigation'
 
-
-const inter = Inter({
-    subsets: ['latin'],
-    variable: '--font-inter',
-    display: 'swap',
-    preload: true,
-    fallback: ['system-ui', 'arial'],
-    adjustFontFallback: false
-})
-
-const notoSansBengali = Noto_Sans_Bengali({
-    subsets: ['bengali'],
-    variable: '--font-bengali',
-    display: 'swap',
-    preload: false, // Only preload when needed
-    fallback: ['system-ui', 'arial'],
-    adjustFontFallback: false
-})
 
 export const metadata: Metadata = {
     title: {
@@ -62,7 +42,6 @@ export const metadata: Metadata = {
     },
     metadataBase: new URL('https://agecalculator.yec.org.bd'),
     alternates: {
-        canonical: '/',
         languages: {
             'en-US': '/en',
             'bn-BD': '/bn',
@@ -102,79 +81,17 @@ export const metadata: Metadata = {
             'max-snippet': -1,
         },
     },
-    verification: {
-        google: 'your-google-verification-code',
-    },
 }
 
-const locales = ['en', 'bn']
-
-export default async function RootLayout({
+// The root layout is a bare pass-through: the [locale] layout renders
+// <html lang={locale}> and <body>, so Bengali pages get lang="bn" instead
+// of the hardcoded lang="en" this file used to set. The metadata export
+// stays here so it applies to every page; locale pages override it with
+// their own generateMetadata.
+export default function RootLayout({
     children
 }: {
     children: React.ReactNode
 }) {
-    return (
-        <html lang="en" className={`${inter.variable} ${notoSansBengali.variable}`}>
-            <head>
-                <link rel="icon" href="/favicon.webp" type="image/webp" />
-                <link rel="apple-touch-icon" sizes="180x180" href="/adaptive-icon.webp" />
-                <link rel="icon" type="image/webp" sizes="192x192" href="/icon.webp" />
-                <link rel="icon" type="image/webp" sizes="512x512" href="/adaptive-icon.webp" />
-                <link rel="manifest" href="/site.webmanifest" />
-                <meta name="theme-color" content="#0F4C75" />
-                <meta name="msapplication-TileColor" content="#0F4C75" />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "SoftwareApplication",
-                            "name": "Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds",
-                            "description": "Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds. Find your zodiac sign and convert dates across different calendar systems.",
-                            "applicationCategory": "UtilityApplication",
-                            "operatingSystem": "Web",
-                            "offers": {
-                                "@type": "Offer",
-                                "price": "0",
-                                "priceCurrency": "USD"
-                            },
-                            "featureList": [
-                                "Age Calculation",
-                                "Multi-Language Support",
-                                "Zodiac Signs",
-                                "Calendar Conversions",
-                                "Birthday Countdown",
-                                "Fun Facts & Statistics",
-                                "Date Difference Calculator",
-                                "Age in Years, Months, Days, Hours, Minutes, Seconds",
-                                "Global Calendar Support",
-                                "Hebrew Calendar",
-                                "Chinese Calendar",
-                                "Hindu Calendar"
-                            ],
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "4.9",
-                                "ratingCount": "1000"
-                            },
-                            "author": {
-                                "@type": "Organization",
-                                "name": "Youth Empowerment Center (YEC)",
-                                "url": "https://yec.org.bd"
-                            },
-                            "publisher": {
-                                "@type": "Organization",
-                                "name": "Youth Empowerment Center (YEC)",
-                                "url": "https://yec.org.bd"
-                            }
-                        })
-                    }}
-                />
-            </head>
-            <body className={`${inter.className} antialiased`}>
-                {children}
-            </body>
-        </html>
-    )
+    return children
 }
