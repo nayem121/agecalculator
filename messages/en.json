@@ -210,10 +210,121 @@
                 "a": "Public servants in Bangladesh retire at 59 years of age, under the Public Servants (Retirement) Act 1974; freedom fighters retire at 60. The retirement age was raised from 57 to 59 in 2011, and the 2024 decision to raise the entry age to 32 did not change it. Judges and university teachers have different retirement ages.",
                 "detail": "The old-age allowance is a separate government programme: 65 years for men and 62 for women, for poor elderly citizens — check the current Department of Social Services notice, as amounts and rules change."
             }
-        ]
+        ],
+        "moreToolsTitle": "More age tools",
+        "moreToolsIntro": "The calculator on this page answers most age questions, but these pages go deeper on one question each.",
+        "toolAgeOnDate": "Age on a specific date",
+        "toolAgeInDays": "Age in days",
+        "toolDateDiff": "Days between two dates",
+        "toolLimits": "Bangladesh age limits"
     },
     "privacyPolicy": {
         "title": "Privacy Policy - Age Calculator Bangladesh",
         "description": "Learn how we protect your privacy and handle your data in our age calculator app."
+    },
+    "clusterAgeOnDate": {
+        "metaTitle": "Age on a Specific Date Calculator — Free & Exact",
+        "metaDescription": "Find your exact age on any date — a birthday, a job circular cut-off or a school admission date. Free calculator with years, months, days and total days.",
+        "h1": "Age on a specific date",
+        "intro": "Your age changes every day, and sometimes you need to know what it was — or will be — on one particular date. A job circular may require you to be under 30 on 1 January, a school may check your child's age on 1 January for class-one admission, or you may simply want to know how old you were on a day in the past. Enter your birth date and the date below and the calculator works it out exactly.",
+        "toolBirthLabel": "Your date of birth",
+        "toolTargetLabel": "The date you want your age on",
+        "toolButton": "Calculate age on that date",
+        "resultTitle": "Your age on that date",
+        "dateError": "The date you want your age on must be after your birth date.",
+        "howTitle": "How to find your age on a specific date",
+        "howIntro": "The counting is the same as for your age today — only the end date changes.",
+        "steps": [
+            "Enter your date of birth exactly as it appears on your birth certificate or NID.",
+            "Enter the target date — the cut-off date from the circular, or any past or future date.",
+            "Count the full years from your birth date to the target date.",
+            "Count the full months since your last birthday before that date, then the remaining days.",
+            "If your birthday had not happened yet by the target date, subtract one year before counting months and days."
+        ],
+        "exampleTitle": "Example",
+        "example": "Born 15 January 2000, your age on 1 January 2027 is 26 years, 11 months and 17 days — 9,848 days in total. On 11 December 2026 the same person is 26 years, 10 months and 26 days old, so a few weeks can matter when a cut-off date is involved.",
+        "usesTitle": "When this is useful",
+        "uses": [
+            "Job circulars — BCS and government jobs check your age on a cut-off date given in the circular.",
+            "School admission — class-one admission checks your child's age on 1 January.",
+            "Documents — the age you were on the day an NID, passport or certificate was issued.",
+            "Looking back — your exact age on a wedding day, graduation day or any date in the past."
+        ],
+        "relatedTitle": "Related tools"
+    },
+    "clusterAgeInDays": {
+        "metaTitle": "Age in Days Calculator — How Many Days Have You Lived?",
+        "metaDescription": "How many days old are you? Enter your birth date to see your age in total days, weeks and months — plus years, months, days and your next birthday.",
+        "h1": "Your age in days",
+        "intro": "Years and months are handy, but days are exact. Your age in total days counts every single day you have lived, including leap days — no rounding and no borrowing from months. It is the number schools, job circulars and record keepers use when they need an age without any ambiguity.",
+        "toolBirthLabel": "Your date of birth",
+        "toolTargetLabel": "Count your days up to (optional — today if blank)",
+        "toolButton": "Count my days",
+        "resultTitle": "Your age in total days",
+        "dateError": "The date must be after your birth date.",
+        "meaningsTitle": "What the numbers mean",
+        "meanings": [
+            "Total days — every day you have lived, leap days included.",
+            "Total weeks — your total days divided by seven.",
+            "Total months — the full calendar months you have lived.",
+            "Years, months and days — the same total, written the familiar way."
+        ],
+        "leapTitle": "Leap years count too",
+        "leap": "A leap day counts like any other day, so someone born on 29 February still gets older one day at a time — they just celebrate their birthday on 28 February or 1 March in the three years between leap years.",
+        "milestonesTitle": "Days add up fast",
+        "milestones": "1,000 days is about 2 years and 9 months. 10,000 days is a little over 27 years — someone born on 15 January 2000 reaches 10,000 days on 2 June 2027.",
+        "howTitle": "How to work out your age in days",
+        "howIntro": "Count the days from your birth date to today, or to any other date.",
+        "steps": [
+            "Enter your date of birth exactly as it appears on your birth certificate or NID.",
+            "Choose the date to count up to — leave it blank to count up to today.",
+            "Count every day between the two dates, including 29 February in leap years.",
+            "The result is your total days. Divide by seven for weeks, or count the full calendar months for total months."
+        ],
+        "relatedTitle": "Related tools"
+    },
+    "clusterDateDiff": {
+        "metaTitle": "Date Difference Calculator — Days Between Two Dates",
+        "metaDescription": "Count the days between any two dates — for leave, notice periods, deadlines or age gaps. Free calculator with total days, weeks and months. No sign-up.",
+        "h1": "Days between two dates",
+        "intro": "How many days are there between two dates? Whether you are counting leave, a notice period, the days until a deadline, or the age gap between two siblings, the answer is the number of whole days from the first date to the second — the end date itself is not counted.",
+        "toolStartLabel": "Start date",
+        "toolEndLabel": "End date",
+        "toolButton": "Count the days",
+        "resultTitle": "Time between the dates",
+        "dateError": "The end date must be after the start date.",
+        "howTitle": "How to count the days between two dates",
+        "howIntro": "Count forward from the start date to the end date, one day at a time.",
+        "steps": [
+            "Enter the earlier date as the start date.",
+            "Enter the later date as the end date.",
+            "Count every whole day from the start date up to — but not including — the end date.",
+            "Leap days count: a period that includes 29 February has one day more than the same dates in a non-leap year."
+        ],
+        "usesTitle": "When this is useful",
+        "uses": [
+            "Leave and notice periods — how many days of leave you have used, or how long a notice period runs.",
+            "Deadlines — the days left to submit an application or finish a task.",
+            "Age gaps — the exact gap between two birthdays, in days, weeks and months.",
+            "Looking back — the days since a past event, or between two events in the past."
+        ],
+        "relatedTitle": "Related tools"
+    },
+    "clusterLimits": {
+        "metaTitle": "Bangladesh Age Limits — Vote, BCS, Marriage, Retirement",
+        "metaDescription": "All the key age limits in Bangladesh in one place: voting and NID at 18, marriage, BCS and government jobs, school admission and retirement ages.",
+        "h1": "Age limits in Bangladesh",
+        "intro": "The ages that decide what you can do in Bangladesh, from your first vote to retirement. Use the calculator to find the exact date you reach each age — then check the official circular or law for your own case, because rules change.",
+        "voteTitle": "Vote, NID and becoming an adult",
+        "vote": "At 18 you can vote, get a National ID card and are treated as an adult under the law. Under 18, a birth registration certificate is the identity document to use.",
+        "workTitle": "Work, marriage and driving",
+        "work": "Light work can start at 14, but adult work starts at 18. Women can marry at 18 and men at 21, and a non-professional driving licence also starts at 18.",
+        "eduTitle": "School, BCS and government jobs",
+        "edu": "Class-one admission is for children aged 6, under 7 on 1 January. The BCS exam is open from 21 to 32, and 32 is the maximum entry age for direct recruitment to government jobs.",
+        "retireTitle": "Parliament, retirement and allowances",
+        "retire": "You must be 25 to stand for Parliament. Public servants retire at 59, freedom fighters at 60, and the old-age allowance starts at 65 for men and 62 for women.",
+        "findDateTitle": "Find the exact date you reach an age",
+        "findDate": "Pick your birth date and the age you need, and the calculator gives you the exact date — handy for checking a job circular cut-off or an admission date.",
+        "relatedTitle": "Related tools"
     }
-}
+}
