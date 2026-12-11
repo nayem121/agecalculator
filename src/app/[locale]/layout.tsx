@@ -145,12 +145,12 @@ export default async function LocaleLayout({
                         ],
                         "author": {
                             "@type": "Organization",
-                            "name": "Youth Empowerment Center (YEC)",
+                            "name": "Youth Empowerment Centre (YEC)",
                             "url": "https://yec.org.bd"
                         },
                         "publisher": {
                             "@type": "Organization",
-                            "name": "Youth Empowerment Center (YEC)",
+                            "name": "Youth Empowerment Centre (YEC)",
                             "url": "https://yec.org.bd"
                         }
                     } : {
@@ -181,12 +181,12 @@ export default async function LocaleLayout({
                         ],
                         "author": {
                             "@type": "Organization",
-                            "name": "Youth Empowerment Center (YEC)",
+                            "name": "Youth Empowerment Centre (YEC)",
                             "url": "https://yec.org.bd"
                         },
                         "publisher": {
                             "@type": "Organization",
-                            "name": "Youth Empowerment Center (YEC)",
+                            "name": "Youth Empowerment Centre (YEC)",
                             "url": "https://yec.org.bd"
                         }
                     })

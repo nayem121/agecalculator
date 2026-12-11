@@ -58,7 +58,7 @@ export default function PrivacyPolicyPage({ params: { locale } }: { params: { lo
                 <p>
                   {isBengali 
                     ? 'ইয়ুথ এমপাওয়ারমেন্ট সেন্টার (YEC) ("আমরা," "আমাদের," বা "আমাদের") Google Play Store-এ উপলব্ধ Age Calculator Bangladesh মোবাইল অ্যাপ্লিকেশন (অ্যাপ) পরিচালনা করে। এই গোপনীয়তা নীতি ব্যাখ্যা করে যে আপনি আমাদের অ্যাপ ব্যবহার করার সময় আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার, প্রকাশ এবং সুরক্ষা করি।'
-                    : 'Youth Empowerment Center (YEC) ("we," "our," or "us") operates the Age Calculator Bangladesh mobile application (the "App") available on Google Play Store. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our App.'
+                    : 'Youth Empowerment Centre (YEC) ("we," "our," or "us") operates the Age Calculator Bangladesh mobile application (the "App") available on Google Play Store. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our App.'
                   }
                 </p>
               </div>
@@ -299,7 +299,7 @@ export default function PrivacyPolicyPage({ params: { locale } }: { params: { lo
                   }
                 </p>
                 <div className="bg-gray-50 p-4 rounded-lg mt-4">
-                  <p><strong>{isBengali ? 'ইয়ুথ এমপাওয়ারমেন্ট সেন্টার (YEC)' : 'Youth Empowerment Center (YEC)'}</strong></p>
+                  <p><strong>{isBengali ? 'ইয়ুথ এমপাওয়ারমেন্ট সেন্টার (YEC)' : 'Youth Empowerment Centre (YEC)'}</strong></p>
                   <p>Email: nayem121@programmer.net</p>
                   <p>Website: <Link href="https://yec.org.bd" className="text-blue-600 hover:underline">https://yec.org.bd</Link></p>
                   <p>App Store: <Link href="https://play.google.com/store/apps/details?id=com.yec.agecalculatorbangladesh" className="text-blue-600 hover:underline">Google Play Store</Link></p>
