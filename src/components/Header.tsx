@@ -2,7 +2,8 @@
 
 import { useState, useCallback } from 'react'
 import { useTranslations } from 'next-intl'
-import { Calendar, Globe, Menu, X } from 'lucide-react'
+import { Globe, Menu, X } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 
@@ -26,9 +27,13 @@ export default function Header({ locale }: HeaderProps) {
                 <div className="flex items-center justify-between">
                     {/* Logo and Title */}
                     <div className="flex items-center space-x-3">
-                        <div className="bg-white/20 p-2 rounded-lg" aria-hidden="true">
-                            <Calendar className="h-8 w-8 text-white" />
-                        </div>
+                        <Image
+                            src="/yec-logo.svg"
+                            alt="YEC logo"
+                            width={40}
+                            height={40}
+                            className="h-10 w-10"
+                        />
                         <div>
                             <p className="text-2xl font-bold text-white">
                                 {locale === 'en' ? 'Age Calculator' : t('ageCalculator')}
