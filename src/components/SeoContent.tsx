@@ -118,6 +118,36 @@ export default async function SeoContent({ locale }: { locale: string }) {
                 </p>
             </section>
 
+            {/* More age tools — topic-cluster pages */}
+            <section aria-labelledby="more-tools-heading" className="bg-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8">
+                <h2 id="more-tools-heading" className="text-2xl md:text-3xl font-bold text-white mb-4">
+                    {t('moreToolsTitle')}
+                </h2>
+                <p className="text-white/90 leading-relaxed mb-4">{t('moreToolsIntro')}</p>
+                <ul className="flex flex-wrap gap-3">
+                    <li>
+                        <Link href={`/${locale}/age-on-a-specific-date`} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50">
+                            {t('toolAgeOnDate')}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link href={`/${locale}/age-in-days`} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50">
+                            {t('toolAgeInDays')}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link href={`/${locale}/date-difference`} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50">
+                            {t('toolDateDiff')}
+                        </Link>
+                    </li>
+                    <li>
+                        <Link href={`/${locale}/bangladesh-age-limits`} className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-primary-700 hover:bg-primary-50">
+                            {t('toolLimits')}
+                        </Link>
+                    </li>
+                </ul>
+            </section>
+
             {/* FAQPage structured data — text matches the visible FAQ exactly */}
             <script
                 type="application/ld+json"
