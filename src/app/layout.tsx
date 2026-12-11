@@ -32,9 +32,9 @@ export const metadata: Metadata = {
         'age finder',
         'birthday finder'
     ],
-    authors: [{ name: 'Youth Empowerment Center (YEC)' }],
-    creator: 'Youth Empowerment Center (YEC)',
-    publisher: 'Youth Empowerment Center (YEC)',
+    authors: [{ name: 'Youth Empowerment Centre (YEC)' }],
+    creator: 'Youth Empowerment Centre (YEC)',
+    publisher: 'Youth Empowerment Centre (YEC)',
     formatDetection: {
         email: false,
         address: false,

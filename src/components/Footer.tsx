@@ -32,7 +32,7 @@ export default function Footer({ locale }: FooterProps) {
                             <p className="font-semibold">
                                 {locale === 'bn'
                                     ? 'সৌজন্যে যুব ক্ষমতায়ন কেন্দ্র - YEC'
-                                    : 'Powered by Youth Empowerment Center - YEC'
+                                    : 'Powered by Youth Empowerment Centre - YEC'
                                 }
                             </p>
                             <p className="text-sm text-white/95">
@@ -89,7 +89,7 @@ export default function Footer({ locale }: FooterProps) {
                 {/* Copyright & Disclaimers */}
                 <div className="mt-6 pt-6 border-t border-white/20 text-center">
                     <p className="text-white/90 text-sm">
-                        © {currentYear} Youth Empowerment Center (YEC). All rights reserved.
+                        © {currentYear} Youth Empowerment Centre (YEC). All rights reserved.
                     </p>
                     <p className="text-white/85 text-xs mt-2 max-w-3xl mx-auto leading-relaxed">
                         {locale === 'bn'
