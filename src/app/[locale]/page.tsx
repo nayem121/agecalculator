@@ -2,18 +2,18 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import AgeCalculator from '@/components/AgeCalculator'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import SeoContent from '@/components/SeoContent'
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }) {
     const isEnglish = locale === 'en'
 
     if (isEnglish) {
         return {
-            title: 'Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds',
-            description: 'Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds. Find your zodiac sign and convert dates across different calendar systems including Hebrew, Chinese, and Hindu calendars.',
-            keywords: 'age calculator, date of birth calculator, birthday calculator, age in years, age in days, age in months, age in hours, age in minutes, age in seconds, zodiac sign, calendar converter, free calculator, online calculator, age calculation, birth date calculator, how old am i, calculate age, age finder, birthday finder, hebrew calendar, chinese calendar, hindu calendar, gregorian calendar',
+            title: 'Age Calculator Bangladesh — Calculate Your Exact Age',
+            description: 'Free age calculator for Bangladesh. Enter your date of birth to find your exact age in years, months and days — plus BCS, voting and marriage age limits.',
             openGraph: {
-                title: 'Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds',
-                description: 'Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds. Find your zodiac sign and convert dates across different calendar systems.',
+                title: 'Age Calculator Bangladesh — Calculate Your Exact Age',
+                description: 'Free age calculator for Bangladesh. Enter your date of birth to find your exact age in years, months and days — plus BCS, voting and marriage age limits.',
                 locale: 'en_US',
             },
         }
@@ -21,12 +21,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 
     // Bengali version
     return {
-        title: 'বয়স ক্যালকুলেটর বাংলাদেশ - জন্ম তারিখ দিয়ে বয়স বের করুন',
-        description: 'বাংলাদেশের মানুষের জন্য বিনামূল্যে বয়স ক্যালকুলেটর অ্যাপ। বাংলা ও ইংরেজিতে বয়স গণনা করুন ইসলামিক ক্যালেন্ডার, রাশিচক্র, টিকা সময়সূচী এবং আইনি অধিকার সহ। ছাত্র, অভিভাবক এবং সরকারী নথির জন্য উপযুক্ত।',
-        keywords: 'বয়স ক্যালকুলেটর, বাংলাদেশ, বাংলা, বাংলা ক্যালেন্ডার, ইসলামিক ক্যালেন্ডার, রাশিচক্র, টিকা, আইনি অধিকার, জন্ম তারিখ ক্যালকুলেটর, আমার বয়স কত, বয়স বের করুন, জন্মদিন কাউন্টডাউন, বাংলা বয়স ক্যালকুলেটর, বয়স ক্যালকুলেটর বিডি, বাংলা জন্মদিন ক্যালকুলেটর, অফলাইন বয়স ক্যালকুলেটর, বয়স ক্যালকুলেটর',
+        title: 'বয়স ক্যাকুলেটর বাংলাদেশ — সঠিক বয়স বের করুন',
+        description: 'জন্ম তারিখ দিয়ে আপনার সঠিক বয়স বের করুন — বছর, মাস ও দিনে। ভোট, বিয়ে, বিসিএস, স্কুল ভর্তি ও অবসরের বয়সসীমা সহ বাংলাদেশের বিনামূল্যের বয়স ক্যালকুলেটর।',
         openGraph: {
-            title: 'বয়স ক্যালকুলেটর বাংলাদেশ - বয়স ক্যালকুলেটর',
-            description: 'বাংলাদেশের মানুষের জন্য বিনামূল্যে বয়স ক্যালকুলেটর অ্যাপ। বাংলা ও ইংরেজিতে বয়স গণনা করুন ইসলামিক ক্যালেন্ডার, রাশিচক্র, টিকা সময়সূচী এবং আইনি অধিকার সহ।',
+            title: 'বয়স ক্যাকুলেটর বাংলাদেশ — সঠিক বয়স বের করুন',
+            description: 'জন্ম তারিখ দিয়ে আপনার সঠিক বয়স বের করুন — বছর, মাস ও দিনে। ভোট, বিয়ে, বিসিএস, স্কুল ভর্তি ও অবসরের বয়সসীমা সহ বাংলাদেশের বিনামূল্যের বয়স ক্যালকুলেটর।',
             locale: 'bn_BD',
         },
     }
@@ -36,19 +35,12 @@ export default function HomePage({ params: { locale } }: { params: { locale: str
     // Enable static rendering
     setRequestLocale(locale)
 
-    const isEnglish = locale === 'en'
-
     return (
         <div className="min-h-screen gradient-bg">
             <Header locale={locale} />
             <main className="container mx-auto px-4 py-8">
-                <h1 className="sr-only">
-                    {isEnglish
-                        ? 'Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds'
-                        : 'বয়স ক্যালকুলেটর বাংলাদেশ - জন্ম তারিখ দিয়ে বয়স বের করুন'
-                    }
-                </h1>
                 <AgeCalculator locale={locale} />
+                <SeoContent locale={locale} />
             </main>
             <Footer locale={locale} />
         </div>
