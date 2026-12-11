@@ -30,9 +30,9 @@ export default function Header({ locale }: HeaderProps) {
                             <Calendar className="h-8 w-8 text-white" />
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-white">
+                            <p className="text-2xl font-bold text-white">
                                 {locale === 'en' ? 'Age Calculator' : t('ageCalculator')}
-                            </h1>
+                            </p>
                             <p className="text-sm text-white/95 hidden sm:block">
                                 {locale === 'bn'
                                     ? 'বাংলাদেশের জন্য বিশেষায়িত বয়স ক্যালকুলেটর'

@@ -15,27 +15,8 @@ export async function generateMetadata({
 
     if (locale === 'bn') {
         return {
-            title: 'বয়স ক্যালকুলেটর বাংলাদেশ - জন্ম তারিখ দিয়ে বয়স বের করুন',
-            description: 'বাংলাদেশের মানুষের জন্য বিনামূল্যে বয়স ক্যালকুলেটর অ্যাপ। বাংলা ও ইংরেজিতে বয়স গণনা করুন ইসলামিক ক্যালেন্ডার, রাশিচক্র, টিকা সময়সূচী এবং আইনি অধিকার সহ। ছাত্র, অভিভাবক এবং সরকারী নথির জন্য উপযুক্ত।',
-            keywords: [
-                'বয়স ক্যালকুলেটর',
-                'বাংলাদেশ',
-                'বাংলা',
-                'বাংলা ক্যালেন্ডার',
-                'ইসলামিক ক্যালেন্ডার',
-                'রাশিচক্র',
-                'টিকা',
-                'আইনি অধিকার',
-                'জন্ম তারিখ ক্যালকুলেটর',
-                'আমার বয়স কত',
-                'বয়স বের করুন',
-                'জন্মদিন কাউন্টডাউন',
-                'বাংলা বয়স ক্যালকুলেটর',
-                'বয়স ক্যালকুলেটর বিডি',
-                'বাংলা জন্মদিন ক্যালকুলেটর',
-                'অফলাইন বয়স ক্যালকুলেটর',
-                'বয়স ক্যালকুলেটর'
-            ],
+            title: 'বয়স ক্যাকুলেটর বাংলাদেশ — সঠিক বয়স বের করুন',
+            description: 'জন্ম তারিখ দিয়ে আপনার সঠিক বয়স বের করুন — বছর, মাস ও দিনে। ভোট, বিয়ে, বিসিএস, স্কুল ভর্তি ও অবসরের বয়সসীমা সহ বাংলাদেশের বিনামূল্যের বয়স ক্যালকুলেটর।',
             alternates: {
                 canonical: currentUrl,
                 languages: {
@@ -46,44 +27,20 @@ export async function generateMetadata({
             openGraph: {
                 url: currentUrl,
                 locale: 'bn_BD',
-                title: 'বয়স ক্যালকুলেটর বাংলাদেশ - বয়স ক্যালকুলেটর',
-                description: 'বাংলাদেশের মানুষের জন্য বিনামূল্যে বয়স ক্যালকুলেটর অ্যাপ। বাংলা ও ইংরেজিতে বয়স গণনা করুন ইসলামিক ক্যালেন্ডার, রাশিচক্র, টিকা সময়সূচী এবং আইনি অধিকার সহ।',
+                title: 'বয়স ক্যাকুলেটর বাংলাদেশ — সঠিক বয়স বের করুন',
+                description: 'জন্ম তারিখ দিয়ে আপনার সঠিক বয়স বের করুন — বছর, মাস ও দিনে। ভোট, বিয়ে, বিসিএস, স্কুল ভর্তি ও অবসরের বয়সসীমা সহ বাংলাদেশের বিনামূল্যের বয়স ক্যালকুলেটর।',
                 siteName: 'বয়স ক্যালকুলেটর বাংলাদেশ',
             },
             twitter: {
-                title: 'বয়স ক্যালকুলেটর বাংলাদেশ - বয়স ক্যালকুলেটর',
-                description: 'বাংলাদেশের মানুষের জন্য বিনামূল্যে বয়স ক্যালকুলেটর অ্যাপ। বাংলা ও ইংরেজিতে বয়স গণনা করুন।',
+                title: 'বয়স ক্যাকুলেটর বাংলাদেশ — সঠিক বয়স বের করুন',
+                description: 'জন্ম তারিখ দিয়ে আপনার সঠিক বয়স বের করুন — বছর, মাস ও দিনে। ভোট, বিয়ে, বিসিএস, স্কুল ভর্তি ও অবসরের বয়সসীমা সহ বাংলাদেশের বিনামূল্যের বয়স ক্যালকুলেটর।',
             },
         }
     }
 
     return {
-        title: 'Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds',
-        description: 'Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds. Find your zodiac sign and convert dates across different calendar systems.',
-        keywords: [
-            'age calculator',
-            'date of birth calculator',
-            'how old am I',
-            'DOB to age calculator',
-            'calculate my age',
-            'age checker',
-            'birthday countdown',
-            'date difference calculator',
-            'age in years',
-            'age in days',
-            'age in months',
-            'age in hours',
-            'age in minutes',
-            'age in seconds',
-            'zodiac sign',
-            'calendar converter',
-            'free calculator',
-            'online calculator',
-            'age calculation',
-            'birth date calculator',
-            'age finder',
-            'birthday finder'
-        ],
+        title: 'Age Calculator Bangladesh — Calculate Your Exact Age',
+        description: 'Free age calculator for Bangladesh. Enter your date of birth to find your exact age in years, months and days — plus BCS, voting and marriage age limits.',
         alternates: {
             canonical: currentUrl,
             languages: {
@@ -94,13 +51,13 @@ export async function generateMetadata({
         openGraph: {
             url: currentUrl,
             locale: 'en_US',
-            title: 'Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds',
-            description: 'Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds. Find your zodiac sign and convert dates across different calendar systems.',
+            title: 'Age Calculator Bangladesh — Calculate Your Exact Age',
+            description: 'Free age calculator for Bangladesh. Enter your date of birth to find your exact age in years, months and days — plus BCS, voting and marriage age limits.',
             siteName: 'Age Calculator',
         },
         twitter: {
-            title: 'Age Calculator - Calculate Age in Years, Months, Days',
-            description: 'Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds.',
+            title: 'Age Calculator Bangladesh — Calculate Your Exact Age',
+            description: 'Free age calculator for Bangladesh. Enter your date of birth to find your exact age in years, months and days — plus BCS, voting and marriage age limits.',
         },
     }
 }

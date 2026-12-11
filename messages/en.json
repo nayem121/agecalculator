@@ -69,6 +69,149 @@
         "description": "Free age calculator app for Bangladesh people. Calculate age in Bengali and English with Islamic calendar, zodiac signs, vaccination schedule, and legal rights. Perfect for students, parents, and official documents.",
         "keywords": "age calculator, বয়স ক্যালকুলেটর, Bangladesh, Bengali, Bengali calendar, বাংলা ক্যালেন্ডার, Islamic calendar, zodiac, vaccination, legal rights, date of birth calculator, how old am I, DOB to age calculator, calculate my age, age checker, birthday countdown, date difference calculator, Bangla age calculator, Age Calculator BD, Bengali birthday calculator, offline age calculator, Boyos Calculator"
     },
+    "seo": {
+        "howTitle": "How is exact age calculated?",
+        "howAnswer": "Age is counted in completed years: you are 31 until the morning of your 32nd birthday. First count the full years from your birth date to the target date, then the full months since your last birthday, then the remaining days, borrowing from the previous month when the day has not been reached yet.",
+        "howSteps": [
+            "Write down your date of birth, exactly as shown on your birth certificate or NID.",
+            "Choose the date you want your age on — today, or a cut-off date from a job circular.",
+            "Count the full years from your birth date to that date.",
+            "Count the full months since your last birthday, then the remaining days.",
+            "If your birthday has not happened yet this year, subtract one year before counting months and days."
+        ],
+        "workedExampleTitle": "Worked example:",
+        "workedExample": "Born 15 January 2000, your age on 11 December 2026 is 26 years, 10 months and 26 days — 9,827 days in total. Your next birthday is 15 January 2027, 35 days away.",
+        "limitsTitle": "Age limits in Bangladesh at a glance",
+        "limitsIntro": "Use the calculator above to find the exact date you reach each age. These are the general rules — laws change, so check the official circular or law for your own case.",
+        "limitsColMilestone": "Milestone",
+        "limitsColAge": "Age",
+        "limitsColNote": "What it means",
+        "limitRows": [
+            {
+                "milestone": "Child under the law",
+                "age": "Under 18",
+                "note": "Children Act 2013"
+            },
+            {
+                "milestone": "Vote",
+                "age": "18",
+                "note": "Constitution, Art. 122"
+            },
+            {
+                "milestone": "National ID card (NID)",
+                "age": "18",
+                "note": "Election Commission; under 18, use a birth registration certificate"
+            },
+            {
+                "milestone": "Adult (majority)",
+                "age": "18 (21 if a court appointed a guardian)",
+                "note": "Majority Act 1875"
+            },
+            {
+                "milestone": "Marriage — women",
+                "age": "18",
+                "note": "Child Marriage Restraint Act 2017"
+            },
+            {
+                "milestone": "Marriage — men",
+                "age": "21",
+                "note": "Child Marriage Restraint Act 2017"
+            },
+            {
+                "milestone": "Driving licence (non-professional)",
+                "age": "18",
+                "note": "Road Transport Act 2018; professional and heavy-vehicle licences set higher ages"
+            },
+            {
+                "milestone": "Start work",
+                "age": "14 (adult work from 18)",
+                "note": "Labour Act 2006"
+            },
+            {
+                "milestone": "School admission, class one",
+                "age": "6, under 7 on 1 January (2027 policy)",
+                "note": "National Education Policy 2010; 2027 admission policy"
+            },
+            {
+                "milestone": "BCS exam",
+                "age": "21–32",
+                "note": "BPSC; maximum entry age for government jobs is 32"
+            },
+            {
+                "milestone": "Government jobs (direct recruitment)",
+                "age": "Maximum 32",
+                "note": "2024 ordinance, ratified by Parliament in 2026"
+            },
+            {
+                "milestone": "Stand for Parliament",
+                "age": "25",
+                "note": "Constitution, Art. 66"
+            },
+            {
+                "milestone": "Retirement, public servants",
+                "age": "59 (freedom fighters 60)",
+                "note": "Public Servants (Retirement) Act 1974"
+            },
+            {
+                "milestone": "Old-age allowance",
+                "age": "65 for men, 62 for women",
+                "note": "Department of Social Services programme; amounts and rules change"
+            }
+        ],
+        "limitsNote": "Sources: Constitution of Bangladesh, Art. 122 (voting) and Art. 66 (Parliament); Child Marriage Restraint Act 2017; Public Servants (Retirement) Act 1974; BPSC BCS rules and the 2024 ordinance ratified in 2026; National Education Policy 2010 and the 2027 admission policy; Labour Act 2006; Road Transport Act 2018; Department of Social Services. This table is general information, not legal advice.",
+        "linksToLimits": "See the Bangladesh age-limits table",
+        "linksToFaq": "Jump to frequently asked questions",
+        "linksToPrivacy": "Read our privacy policy",
+        "faqTitle": "Frequently asked questions",
+        "faqIntro": "Short answers to the age questions people ask most, in Bangladesh and around the world. Use the calculator above for your exact age.",
+        "faqItems": [
+            {
+                "q": "How is exact age calculated?",
+                "a": "Your exact age is the time between your date of birth and today, counted in completed years first, then completed months, then remaining days. If the day or month has not been reached yet this year, the calculation borrows from the month or year before it, so leap years and short months are handled correctly.",
+                "detail": "Enter your date of birth in the calculator above and it does this counting for you, in years, months and days, plus total days lived and the days until your next birthday."
+            },
+            {
+                "q": "How old am I today?",
+                "a": "Use the calculator at the top of this page: enter your date of birth, keep the target date as today, and press Calculate Age. It shows your age in years, months and days, your total days lived, and how many days remain until your next birthday, all counted from the date on your birth certificate or NID.",
+                "detail": "For official forms, always use the same date of birth shown on your NID, passport or birth certificate, and set the target date to the date the form asks for."
+            },
+            {
+                "q": "How do I calculate my age from my date of birth?",
+                "a": "Subtract your date of birth from the date you want your age on, counting completed years first. If your birthday has not happened yet this year, subtract one year, then count the completed months since your last birthday, then the remaining days. The calculator above follows these steps and also handles leap years for you.",
+                "detail": "Worked example: born 15 January 2000, your age on 11 December 2026 is 26 years, 10 months and 26 days — 9,827 days in total. See the worked example below."
+            },
+            {
+                "q": "What is the BCS age limit in Bangladesh?",
+                "a": "For the Bangladesh Civil Service (BCS) exam, you must be between 21 and 32 years old. The maximum age for direct recruitment to government jobs was raised from 30 to 32 years by an ordinance in November 2024, and Parliament ratified the 32-year limit in April 2026. Always check the age on the cut-off date in your circular.",
+                "detail": "Enter the cut-off date from the circular as the target date in the calculator to check your exact age on that date."
+            },
+            {
+                "q": "What is the maximum age for government jobs in Bangladesh?",
+                "a": "The maximum age for direct recruitment to government jobs in Bangladesh is 32 years. This covers all BCS cadres and most non-cadre government jobs, and the same 32-year limit applies to autonomous and statutory bodies. Some posts keep a higher limit fixed in their own recruitment rules, so always read your circular first.",
+                "detail": "Defence and law-enforcement recruitment follows its own rules, which were not changed by the 32-year ordinance."
+            },
+            {
+                "q": "What age is required for school admission in Bangladesh?",
+                "a": "For class one admission in 2027, a child must be at least 6 years old but under 7 on 1 January 2027, so children born in 2020 are eligible. The minimum age was raised from 5 to 6 in the admission policy published in November 2026, so check the current circular for your school before applying.",
+                "detail": "Children with special needs may receive an age relaxation of up to five years. Bring an attested copy of the online birth registration certificate to prove the child's age."
+            },
+            {
+                "q": "What is the voting age and NID age in Bangladesh?",
+                "a": "You can vote and get a National ID (NID) card in Bangladesh at 18 years old. The Constitution says a citizen who is not less than 18 years of age can be enrolled as a voter, and the Election Commission issues the smart NID card to citizens aged 18 and over. Younger citizens use a birth registration certificate instead.",
+                "detail": "Your name must also appear on the final voter list for your constituency, and you must be a citizen and resident of that area."
+            },
+            {
+                "q": "What is the minimum marriage age in Bangladesh?",
+                "a": "In Bangladesh, the minimum age for marriage is 18 years for women and 21 years for men, under the Child Marriage Restraint Act 2017. The Act allows a narrow exception for special cases with court approval, but the general rule is 18 for women and 21 for men, and the age is proved from the birth registration or NID.",
+                "detail": "This is general information, not legal advice. For a specific case, check the current law or speak to a lawyer."
+            },
+            {
+                "q": "What is the retirement age in Bangladesh?",
+                "a": "Public servants in Bangladesh retire at 59 years of age, under the Public Servants (Retirement) Act 1974; freedom fighters retire at 60. The retirement age was raised from 57 to 59 in 2011, and the 2024 decision to raise the entry age to 32 did not change it. Judges and university teachers have different retirement ages.",
+                "detail": "The old-age allowance is a separate government programme: 65 years for men and 62 for women, for poor elderly citizens — check the current Department of Social Services notice, as amounts and rules change."
+            }
+        ]
+    },
     "privacyPolicy": {
         "title": "Privacy Policy - Age Calculator Bangladesh",
         "description": "Learn how we protect your privacy and handle your data in our age calculator app."
