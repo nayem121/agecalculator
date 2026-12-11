@@ -4,7 +4,7 @@ const withNextIntl = require('next-intl/plugin')('./i18n.ts');
 const nextConfig = {
     // Performance optimizations
     experimental: {
-        optimizePackageImports: ['lucide-react', '@vercel/analytics', '@vercel/speed-insights'],
+        optimizePackageImports: ['lucide-react'],
     },
 
     // Image optimization
@@ -51,6 +51,42 @@ const nextConfig = {
             },
             {
                 source: '/_next/static/(.*)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable'
+                    }
+                ]
+            },
+            {
+                source: '/images/(.*)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable'
+                    }
+                ]
+            },
+            {
+                source: '/og-image.(.*)',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable'
+                    }
+                ]
+            },
+            {
+                source: '/favicon.webp',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=31536000, immutable'
+                    }
+                ]
+            },
+            {
+                source: '/icon(.*).webp',
                 headers: [
                     {
                         key: 'Cache-Control',
