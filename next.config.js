@@ -77,6 +77,15 @@ const nextConfig = {
                 ]
             },
             {
+                source: '/:file(favicon|yec-logo).svg',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, stale-while-revalidate=604800'
+                    }
+                ]
+            },
+            {
                 source: '/favicon.webp',
                 headers: [
                     {
