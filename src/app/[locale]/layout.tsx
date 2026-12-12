@@ -63,6 +63,10 @@ export async function generateMetadata({
                     'en-US': `${baseUrl}/en`,
                     'bn-BD': `${baseUrl}/bn`,
                 },
+                types: {
+                    'text/markdown': `${baseUrl}/index.md`,
+                    'text/plain': `${baseUrl}/llms.txt`,
+                },
             },
             openGraph: {
                 url: currentUrl,
@@ -86,6 +90,10 @@ export async function generateMetadata({
             languages: {
                 'en-US': `${baseUrl}/en`,
                 'bn-BD': `${baseUrl}/bn`,
+            },
+            types: {
+                'text/markdown': `${baseUrl}/index.md`,
+                'text/plain': `${baseUrl}/llms.txt`,
             },
         },
         openGraph: {
@@ -134,11 +142,15 @@ export default async function LocaleLayout({
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify(locale === 'bn' ? {
                         "@context": "https://schema.org",
-                        "@type": "SoftwareApplication",
+                        "@type": ["WebApplication", "SoftwareApplication"],
                         "name": "বয়স ক্যালকুলেটর বাংলাদেশ - বয়স ক্যালকুলেটর",
                         "description": "বাংলাদেশের মানুষের জন্য বিনামূল্যে বয়স ক্যালকুলেটর অ্যাপ। বাংলা ও ইংরেজিতে বয়স গণনা করুন ইসলামিক ক্যালেন্ডার, রাশিচক্র, টিকা সময়সূচী এবং আইনি অধিকার সহ।",
                         "applicationCategory": "UtilityApplication",
                         "operatingSystem": "Web",
+                        "url": "https://agecalculator.yec.org.bd/bn",
+                        "inLanguage": "bn-BD",
+                        "isAccessibleForFree": true,
+                        "browserRequirements": "Requires JavaScript",
                         "offers": {
                             "@type": "Offer",
                             "price": "0",
@@ -172,11 +184,15 @@ export default async function LocaleLayout({
                         }
                     } : {
                         "@context": "https://schema.org",
-                        "@type": "SoftwareApplication",
+                        "@type": ["WebApplication", "SoftwareApplication"],
                         "name": "Age Calculator - Calculate Age in Years, Months, Days, Hours, Minutes, Seconds",
                         "description": "Free online age calculator. Calculate your exact age in years, months, weeks, days, hours, minutes, and seconds. Find your zodiac sign and convert dates across different calendar systems.",
                         "applicationCategory": "UtilityApplication",
                         "operatingSystem": "Web",
+                        "url": "https://agecalculator.yec.org.bd/en",
+                        "inLanguage": "en-US",
+                        "isAccessibleForFree": true,
+                        "browserRequirements": "Requires JavaScript",
                         "offers": {
                             "@type": "Offer",
                             "price": "0",
