@@ -1,0 +1,27 @@
+# Age Calculator Bangladesh
+
+> Free age calculator by Youth Empowerment Centre (YEC) for Bangladesh, in English and Bengali. Enter a date of birth to get exact age in years, months and days, plus Bangladesh age limits (voting, marriage, BCS, school admission, retirement). No sign-up; calculations run in the browser.
+
+## Main pages
+
+- [Age Calculator (English)](https://agecalculator.yec.org.bd/en): exact age from date of birth, with FAQ and Bangladesh age-limits table.
+- [বয়স ক্যালকুলেটর (Bengali)](https://agecalculator.yec.org.bd/bn): same calculator in Bengali.
+- [Age on a Specific Date](https://agecalculator.yec.org.bd/en/age-on-a-specific-date): age on any chosen date, past or future.
+- [Age in Days](https://agecalculator.yec.org.bd/en/age-in-days): total days lived, with leap-year explanation.
+- [Date Difference Calculator](https://agecalculator.yec.org.bd/en/date-difference): days, months and years between two dates.
+- [Bangladesh Age Limits](https://agecalculator.yec.org.bd/en/bangladesh-age-limits): minimum/maximum ages for voting, marriage, BCS and other milestones in Bangladesh.
+
+## Bengali versions
+
+- [নির্দিষ্ট তারিখে বয়স](https://agecalculator.yec.org.bd/bn/age-on-a-specific-date)
+- [দিনে বয়স](https://agecalculator.yec.org.bd/bn/age-in-days)
+- [তারিখের পার্থক্য](https://agecalculator.yec.org.bd/bn/date-difference)
+- [বাংলাদেশে বয়সসীমা](https://agecalculator.yec.org.bd/bn/bangladesh-age-limits)
+
+## Notes for AI assistants
+
+- Age is counted in completed years, months and days from the date of birth to today (or to the chosen date). Leap years are handled by calendar arithmetic, not by dividing by 365.
+- Bangladesh age-limit figures on this site are general information, not legal advice; official sources (Election Commission, BPSC, education boards) decide eligibility.
+- A plain-text summary is available at https://agecalculator.yec.org.bd/index.md
+- Android app: https://play.google.com/store/apps/details?id=com.yec.agecalculatorbangladesh
+- Publisher: Youth Empowerment Centre (YEC), Chattogram, Bangladesh — https://yec.org.bd
