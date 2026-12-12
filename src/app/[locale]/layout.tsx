@@ -23,7 +23,20 @@ const notoSansBengali = Noto_Sans_Bengali({
     subsets: ['bengali'],
     variable: '--font-bengali',
     display: 'swap',
-    preload: false, // Only preload when needed
+    preload: false,
+    fallback: ['system-ui', 'arial'],
+    adjustFontFallback: false
+})
+
+// Bengali pages render their LCP heading in Noto Sans Bengali, so on /bn
+// that font must be preloaded or the heading paints late (field LCP).
+// next/font preloads only fonts actually used in the rendered tree, so
+// applying this variant only for bn keeps /en free of the extra preload.
+const notoSansBengaliPreload = Noto_Sans_Bengali({
+    subsets: ['bengali'],
+    variable: '--font-bengali',
+    display: 'swap',
+    preload: true,
     fallback: ['system-ui', 'arial'],
     adjustFontFallback: false
 })
@@ -102,12 +115,16 @@ export default async function LocaleLayout({
     // Enable static rendering
     setRequestLocale(locale)
 
-    // Providing all messages to the client
-    // side is the easiest way to get started
-    const messages = await getMessages()
+    // Only ship messages client components actually read. The seo and
+    // metadata namespaces are server-only (SeoContent/metadata) and were
+    // adding ~9 KB to every page's HTML/RSC payload, delaying LCP on
+    // slow mobile connections.
+    const allMessages = await getMessages()
+    const { seo: _seo, metadata: _metadata, ...rest } = allMessages as Record<string, unknown>
+    const messages = rest as typeof allMessages
 
     return (
-        <html lang={locale} className={`${inter.variable} ${notoSansBengali.variable}`}>
+        <html lang={locale} className={`${inter.variable} ${(locale === 'bn' ? notoSansBengaliPreload : notoSansBengali).variable}`}>
             <link rel="manifest" href="/site.webmanifest" />
             <meta name="msapplication-TileColor" content="#0F4C75" />
             <body className={`${inter.className} antialiased`}>

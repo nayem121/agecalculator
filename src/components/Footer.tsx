@@ -1,6 +1,3 @@
-'use client'
-
-import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 
 interface FooterProps {
@@ -8,7 +5,6 @@ interface FooterProps {
 }
 
 export default function Footer({ locale }: FooterProps) {
-    const t = useTranslations()
     const currentYear = new Date().getFullYear()
 
     return (
@@ -25,7 +21,7 @@ export default function Footer({ locale }: FooterProps) {
                             </div>
 
                             {/* YEC Logo */}
-                            <img src="/yec-logo.svg" alt="YEC logo" width={48} height={48} className="h-12 w-12" />
+                            <img src="/yec-logo.svg" alt="YEC logo" width={48} height={48} loading="lazy" decoding="async" className="h-12 w-12" />
                         </div>
 
                         <div className="text-white">
