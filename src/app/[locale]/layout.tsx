@@ -2,7 +2,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Metadata, Viewport } from 'next'
-import { Inter, Noto_Sans_Bengali } from 'next/font/google'
+import { Inter } from 'next/font/google'
 
 const locales = ['en', 'bn']
 
@@ -19,27 +19,11 @@ const inter = Inter({
     adjustFontFallback: false
 })
 
-const notoSansBengali = Noto_Sans_Bengali({
-    subsets: ['bengali'],
-    variable: '--font-bengali',
-    display: 'swap',
-    preload: false,
-    fallback: ['system-ui', 'arial'],
-    adjustFontFallback: false
-})
-
-// Bengali pages render their LCP heading in Noto Sans Bengali, so on /bn
-// that font must be preloaded or the heading paints late (field LCP).
-// next/font preloads only fonts actually used in the rendered tree, so
-// applying this variant only for bn keeps /en free of the extra preload.
-const notoSansBengaliPreload = Noto_Sans_Bengali({
-    subsets: ['bengali'],
-    variable: '--font-bengali',
-    display: 'swap',
-    preload: true,
-    fallback: ['system-ui', 'arial'],
-    adjustFontFallback: false
-})
+// Bengali text renders in the device's built-in Bengali font (Android ships
+// Noto Sans Bengali). A webfont for it was previously preloaded on every page
+// (~108 KB) but never applied to any element, so it only competed with the
+// hero text for bandwidth and hurt field LCP. Do not re-add it without
+// actually applying it via a font-family.
 
 export const viewport: Viewport = {
     themeColor: '#0F4C75',
@@ -132,7 +116,7 @@ export default async function LocaleLayout({
     const messages = rest as typeof allMessages
 
     return (
-        <html lang={locale} className={`${inter.variable} ${(locale === 'bn' ? notoSansBengaliPreload : notoSansBengali).variable}`}>
+        <html lang={locale} className={inter.variable}>
             <link rel="manifest" href="/site.webmanifest" />
             <meta name="msapplication-TileColor" content="#0F4C75" />
             <body className={`${inter.className} antialiased`}>
